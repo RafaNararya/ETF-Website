@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #708090;
+}
+h1 {text-align: center;
+    color: #cccccc;
+    font-size: 230%;
+}
+
+h2 {
+    color: #cccccc;
+    font-size: 200%;
+}
+
+.graph-container {
+    display: flex;
+    flex-direction: column; /* stack ETFs vertically */
+    gap: 20px; /* spacing between ETF rows */
+    margin: 20px;
+}
+
+.graph-card {
+    background: #fdfdfd;
+    border-radius: 12px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    padding: 16px;
+    display: flex;
+    flex-direction: column; /* title on top, graphs below */
+    gap: 12px;
+}
+
+.graph-pair {
+    display: flex;
+    gap: 12px; /* space between the two graphs */
+    justify-content: space-between;
+}
+
+.graph-item {
+    flex: 0 0 49%;
+    max-width: 50;               
+    min-width: 0;          
+}
+
+.graph-item iframe {
+    display: block;           
+    width: 100% !important;   
+    height: 400px !important; 
+    border: none;             
+    position: relative;       
+}
+
+
+
+
+

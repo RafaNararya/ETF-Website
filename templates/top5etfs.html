@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Top 5 ETF Statistics{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href={{url_for('static', filename='css/top5etfs.css')}}>
+{% endblock %}
+
+{% block content %}
+<h1>Top 5 ETFs Statistics</h1>
+
+<table border="1">
+    <tr>
+        <th>Rankings</th>
+        <th>ETF</th>
+        <th>Expense Ratio</th>
+        <th>YTD</th>
+        <th>Median Return</th>
+        <th>Average Daily Trading Volume</th>
+        <th>Tracking Error (^GSPC)</th>
+        <th>Overall Score</th>
+    </tr>
+    
+    {% for ETF in fiveETFs %}
+    <tr>
+        <td>{{ETF[-1]}}</td>
+        <td>{{ETF[0]}}</td>
+        <td>{{ETF[1]}}%</td>
+        <td>{{ETF[2]}}%</td>
+        <td>{{ETF[3]}}%</td>
+        <td>{{ETF[4]}}</td>
+        <td>{{ETF[5]}}%</td>
+        <td>{{ETF[11]}}</td>
+    </tr> 
+    {% endfor %}
+</table>
+{% endblock %}
+
+

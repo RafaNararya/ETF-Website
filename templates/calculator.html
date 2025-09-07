@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Investment Calculator{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href={{url_for('static', filename='css/calculator.css')}}>
+{% endblock %}
+
+{% block content %}
+<h1>Investment Calculator</h1>
+
+<div class="page-wrapper">
+    <div class="calculator-card">
+        <form method="POST">
+
+            <label for="etfDropDown">Choose an ETF:</label>
+            <select name="etfs" id="etfs">
+                {% for partOne in ETFs %}
+                    <option value="{{partOne[0]}}">{{partOne[0]}}</option>
+                {% endfor %}
+            </select>
+
+            <br><br>
+
+            <label for="initialInvestment">Investment Amount:</label><br>
+            <input type="number" id="initialInvestment" name="initialInvestment"><br>
+
+            <label for="yearsInvestment">How many years: </label><br>
+            <input type="number" id="yearsInvestment" name="yearsInvestment"><br><br>
+
+            <input type="Submit" value="Submit"><br><br>
+
+            <p>Extra Money Earned: ${{moneyMax}}</p>
+
+        </form>
+    </div>
+</div>
+
+
+{% endblock %}
+
+    
+    

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Etf Performance Graphs{% endblock %}
+
+{% block head%}
+<link rel="stylesheet" href={{url_for('static', filename='css/index.css')}}>
+{% endblock %}
+
+{% block content %}
+<h1>Top 5 ETF Performance Graphs</h1>
+
+<div class='graph-container'>
+    {% for plot in max_Graphs %}
+    <h2> {{ETFNames[loop.index0]}}</h2>
+        <div class="graph-card">
+            <div class="graph-pair">
+                <div class="graph-item">{{ max_Graphs[loop.index0] | safe }}</div> 
+                <div class="graph-item">{{ year_Graphs[loop.index0] | safe }}</div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}All ETF Information{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href={{url_for('static', filename='css/alletfs.css')}}>
+{% endblock %}
+
+{% block content %}
+<h1>All ETF Information</h1>
+
+<table border="1">
+    <tr>
+        <th>Rankings</th>
+        <th>ETF</th>
+        <th>Expense Ratio</th>
+        <th>YTD</th>
+        <th>Median Return</th>
+        <th>Average Daily Trading Volume</th>
+        <th>Tracking Error</th>
+        <th>Overall Score</th>
+    </tr>
+    
+    {% for ETF in everything %}
+    <tr>
+        {% for value in ETF[-1:] + ETF[:6] + ETF[11:12] %}
+            <td>
+                {{ value }}{% if loop.index0 in [2,3,4,6] %}%{% endif %}
+            </td>
+        {% endfor %}
+    </tr> 
+{% endfor %}
+
+</table>
+{% endblock %}
